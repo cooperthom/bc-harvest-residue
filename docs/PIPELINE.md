@@ -1,0 +1,80 @@
+# Pipeline
+
+Run from the repository root. Python scripts are in `analysis/` and write to `analysis/out/`; shell scripts are in
+`scripts/` and write spatial outputs to `analysis/out/spatial/`. Downloads are cached in `data/` (VRI) and
+`data/cache/` (other spatial inputs).
+
+Status column: **verified** = run in this repository and output compared with the published values;
+**ported** = code moved and path-checked, not yet run end-to-end here (see `STATUS.md`).
+
+## 1. Model parameters and calibration
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 1.1 | `scripts/fetch_data.sh` | `analysis/data/boudewyn2007/appendix2_table{3..7}.csv` | verified (checksums in DATA_SOURCES.md) |
+| 1.2 | `python tools/parse_ung2008_table4.py <Ung 2008 PDF> > analysis/literature/ung2008_table4.csv` | Ung et al. (2008) Table 4 | verified |
+| 1.3 | `scripts/fetch_faib_psp.sh` | `analysis/out/faib_psp/` | ported |
+| 1.4 | `python analysis/psp_calibration.py` | `analysis/psp_calibration.csv`, `out/faib_psp/psp_calibration_summary.txt` | verified |
+| 1.5 | `python analysis/branch_check.py` | `out/faib_psp/branch_check_summary.txt` | verified |
+| 1.6 | `python -m pytest analysis/tests` | 37 tests | verified |
+
+## 2. Harvested stands, 2010–2024
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 2.1 | `scripts/residue_year.sh YEAR=<Y>` for Y = 2010…2024 | `out/spatial/overlay/<Y>/pieces_<Y>.partNN.csv.gz` | ported (same code produced the published tables) |
+
+Each year: consolidated cutblocks with harvest start year Y (WFS, paged), overlaid on VRI rank 1 of year Y−1 in 80
+tiles; pieces aggregated by VRI polygon × 10 km cell. Older VRI releases use other layer names; the script detects
+the rank-1 polygon layer and stops if the volume fields are missing.
+
+## 3. Annual series and uncertainty
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 3.1 | `python analysis/series.py` | `out/series/series.csv`, `series_summary.txt` | ported |
+| 3.2 | `python analysis/series_analysis.py` | `out/series/decomposition*`, `year_uncertainty*`, `year_totals.json` | ported; 2016 and 2023 totals verified |
+| 3.3 | `python analysis/uncertainty.py` | `out/uncertainty/uncertainty.json`, `uncertainty_summary.txt` | ported |
+
+## 4. Beetle and fire history; inventory-lag correction
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 4.1 | `scripts/disturb_years.sh FROM=2010 TO=2024` | `out/spatial/disturbance/disturb_<Y>.csv.gz` | ported |
+| 4.2 | `python analysis/disturb_compare.py` | `out/series/disturb_compare.csv` | ported |
+| 4.3 | `python analysis/vri_lag_correct.py` | `out/series/vri_lag_correct.csv` | ported |
+
+## 5. Harvest Billing System records
+
+Reports are requested through the public HBS form (Mark Monthly Scaling History, report HBS3R441); each request is
+e-mailed to the requester and served at `https://a100.gov.bc.ca/pub/hbs/ReportDelivery/<request>.pdf`. Requests are
+paced (45 s apart, 2 min between districts).
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 5.1 | `scripts/hbs_rollout.sh <e-mail> "<code:District> ..."` with `ROLLOUT_KIND` = (unset) waste + normal 2022–23, `hog`, `span` (2019–21, 2024 normal + grind), `flows` | `out/hbs/pdf/<request>.pdf`, `rollout*_requests.csv` | ported |
+| 5.2 | `python analysis/hbs_parse.py <out.csv> <pdf> ...` | `out/hbs/hbs_<district>.csv`, `hbs_hog.csv` | ported; file naming to be scripted (STATUS) |
+| 5.3 | `python analysis/hbs_waste_ratios.py <name>=<csv> ...`; `python analysis/hbs_province.py` | `out/hbs/waste_ratios.csv`, `province_waste.csv` | ported |
+| 5.4 | `python analysis/hbs_hog_match.py` (VRI 2015/2018/2022 in `data/vri`; `scripts/extract_vri175.sh` for each) | `out/hbs/hog_marks.csv` | ported |
+| 5.5 | `python analysis/hbs_hog_check.py`; `python analysis/hbs_hog_perm3.py` | `out/hbs/hog_check.csv`, `hog_perm3.csv` | ported |
+| 5.6 | `ALL_YEARS=1 python analysis/hbs_hog_match.py`; `ALL_YEARS=1 python analysis/hbs_hog_life.py` | `out/hbs/hog_marks_all.csv`, `hog_life_all.csv` | ported |
+| 5.7 | `scripts/mark_block_points.sh out/hbs/ften_hog.gpkg out/hbs/mark_blocks_hog.csv.gz`; `scripts/disturb_points.sh IN=...` | `out/spatial/disturb_points/*_disturb.csv.gz` | ported |
+| 5.8 | `ALL_YEARS=1 python analysis/hbs_salvage_class.py`; `python analysis/hbs_dead_residue.py`; `python analysis/hbs_hog_spread.py out/hbs/hog_life.csv out/hbs/hog_check.csv` | `out/hbs/salvage_class_all*`, `dead_residue_summary.txt` | ported |
+
+## 6. Pile burning from satellite detections
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 6.1 | `scripts/pile_burns.sh FROM=2012 TO=2023` | `out/spatial/pile_burns/after/` | ported |
+| 6.2 | `scripts/pile_burns.sh FROM=2015 TO=2023 CONTROL=1` | `out/spatial/pile_burns/control/` | ported |
+
+## 7. Comparisons with other estimates
+
+| Step | Command | Output | Status |
+|---|---|---|---|
+| 7.1 | `scripts/vri_overlay.sh <TSA> 2023 data/vri/VEG_COMP_LYR_R1_POLY_2022.gdb.zip analysis/out/<tsa>`; `python analysis/collect_validation.py` | `out/validation_summary.csv` | ported |
+| 7.2 | `python analysis/normalized_compare.py <Barrette GeoPackage>` | `out/normalized/normalized_table.csv` | not ported: reads a 2023 GeoPackage overlay (STATUS) |
+
+## 8. Figures
+
+`python analysis/figures/make_paper_figures.py` → `analysis/out/figures/fig01…fig08 .png/.pdf`. Status: ported.

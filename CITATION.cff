@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Harvest residue in British Columbia, 2010-2024: code and documentation"
+authors:
+  - family-names: "[FAMILY NAME]"
+    given-names: "[GIVEN NAME]"
+    affiliation: "[AFFILIATION]"
+    orcid: "[ORCID]"
+version: "0.1.0"
+date-released: "[YYYY-MM-DD]"
+license: MIT
+repository-code: "[REPOSITORY URL]"

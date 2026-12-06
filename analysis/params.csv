@@ -1,0 +1,15 @@
+name,value,unit,low,high,source,status
+stand_volume_m3_ha,300,m3/ha,150,500,Range spans low-volume beetle/fire stands to coastal old growth; replace with harvested m3/ha by region,ASSUMPTION
+nonmerch_bark_share,proportional,-,,,Bark on tops/stumps assumed proportional to non-merch stemwood share of total stemwood,ASSUMPTION
+retained_onsite_share,0.30,fraction,0.15,0.50,Placeholder for ecological retention (CWD benchmarks; Berch et al. 2012; Titus et al. 2021),ASSUMPTION
+recovery_of_available,0.52,fraction,0.35,0.75,Thiffault et al. (2015) mean 52.2% (range 4.0-89.1%); low/high 0.35/0.75,SOURCED
+foliage_recoverable,false,bool,,,Foliage mostly drops on site; excluded from recoverable by default,ASSUMPTION
+waste_interior_m3_ha,29.84,m3/ha,13.83,35.51,B.C. Ministry of Forests (2025a) Interior district averages (dry/transition/wet),SOURCED
+waste_coast_m3_ha,82.29,m3/ha,47.62,82.29,B.C. Ministry of Forests (2026b) Coast district averages (immature/mature),SOURCED
+wood_basic_density,0.40,odt/m3,0.35,0.45,Default; replace with species density for waste conversion,ASSUMPTION
+lhv_gj_per_odt,18.5,GJ/odt,18.0,19.0,Typical lower heating value of wood, oven-dry basis,ASSUMPTION
+boudewyn_tables,current,-,,,NFI biomass_models CSVs appendix2 tables 3-7 (current version; as-published differs),SOURCED
+harvest_m3_ha_coast,500,m3/ha,400,650,Placeholder harvested merchantable volume per ha; replace with RESULTS/cutblock data,ASSUMPTION
+harvest_m3_ha_interior,220,m3/ha,150,300,Placeholder; replace with RESULTS/cutblock data,ASSUMPTION
+harvest_m3_ha_northeast,180,m3/ha,120,250,Placeholder; replace with RESULTS/cutblock data,ASSUMPTION
+waste_northeast_m3_ha,29.84,m3/ha,13.83,35.51,Interior district averages applied to Northeast (B.C. Ministry of Forests 2025a),ASSUMPTION

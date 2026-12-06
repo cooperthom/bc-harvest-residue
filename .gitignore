@@ -1,0 +1,6 @@
+data/
+analysis/data/
+analysis/out/
+__pycache__/
+*.pyc
+.venv/

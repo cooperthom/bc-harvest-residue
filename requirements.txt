@@ -1,0 +1,5 @@
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8.0
+pypdf>=4.0        # tools/parse_ung2008_table4.py only
+# GDAL >= 3.6 (command-line tools and Python bindings) is required for the spatial scripts; see README.

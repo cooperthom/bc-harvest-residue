@@ -1,7 +1,7 @@
 """Bush grind (HBS Hogged Tree Material) vs modelled residue on the same timber marks' blocks.
 
 Usage: .venv/bin/python hbs_hog_match.py
-Inputs : out/hbs/hbs_hog.csv (hbs_parse.py on the HF reports), out/hbs/rollout_hog_requests.csv,
+Inputs : out/hbs/hbs_hog.csv (hbs_parse.py on the HF reports), literature/hbs_requests.csv,
          VRI 2015/2018/2022 rank-1 zips in data/vri (path via VRI_DIR env)
 Outputs: out/hbs/ften_hog.gpkg (cached), out/hbs/hog_marks.csv, hog_summary.txt, hog_vs_model.png
 
@@ -40,7 +40,12 @@ FIELDS = ("FEATURE_ID,BCLCS_LEVEL_2,BEC_ZONE_CODE,LIVE_STAND_VOLUME_125,DEAD_STA
 ODT, ODT_LO, ODT_HI = 0.40, 0.35, 0.45
 IB, RD_LO, RD_MID, RD_HI = 0.575, 0.60, 0.725, 0.85
 
-req = {l.split(",")[0]: l.strip().split(",") for l in open(H / "rollout_hog_requests.csv")}
+def _manifest():
+    """request -> [request, district, district_code, year, billing] from literature/hbs_requests.csv."""
+    return {r["request"]: [r["request"], r["district"], r["district_code"], r["year"], r["billing"]]
+            for r in csv.DictReader(open(HERE / "literature/hbs_requests.csv"))}
+
+req = _manifest()
 HOG, DIST = defaultdict(float), {}
 for r in csv.DictReader(open(H / "hbs_hog.csv")):
     if r["unit_type"] == "MARK" and float(r["m3"]):
@@ -48,7 +53,7 @@ for r in csv.DictReader(open(H / "hbs_hog.csv")):
 # ALL_YEARS=1: also marks with grind only in 2019-21 or 2024 (hbs_span.csv from hbs_rollout.sh ROLLOUT_KIND=span);
 # their 2022-23 HOG is 0, and hbs_hog_life.py computes the 2019-24 ratios.
 if os.environ.get("ALL_YEARS") == "1" and (H / "hbs_span.csv").exists():
-    sreq = {l.split(",")[0]: l.strip().split(",") for l in open(H / "rollout_span_requests.csv") if l.strip()}
+    sreq = req
     for r in csv.DictReader(open(H / "hbs_span.csv")):
         q = sreq.get(r["request"])
         if q and q[4] == "hog" and r["unit_type"] == "MARK" and float(r["m3"] or 0):

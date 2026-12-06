@@ -28,7 +28,8 @@ from its publisher and rebuild every table and figure.
 ## Requirements
 
 - Linux or macOS, bash, curl.
-- Python 3.11 or later with the packages in `requirements.txt`.
+- Python 3.12 with the packages in `requirements.txt`, or the full conda environment in `environment.yml`
+  (includes GDAL), or the container in `Dockerfile`.
 - GDAL 3.6 or later with command-line tools and Python bindings (`ogr2ogr`, `ogrinfo`, `gdal_rasterize`,
   `osgeo.gdal`). `scripts/setup_gdal.sh` installs a local copy with micromamba if none is available.
 - Disk: about 60 GB for the VRI releases 2009–2023 (3–4 GB each), cached under `data/`.

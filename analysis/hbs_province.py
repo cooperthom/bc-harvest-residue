@@ -20,7 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 H = HERE / "out/hbs"
-FILES = {"Cascades": "hbs_reports.csv", "NorthIsland": "hbs_northisland.csv", "PrinceGeorge": "hbs_princegeorge.csv"}
+FILES: dict[str, str] = {}  # all districts: out/hbs/hbs_<District>.csv (hbs_build.py)
 CODE = {"Cascades": "DCS", "PrinceGeorge": "DPG", "NorthIsland": "DNI", "100MileHouse": "DMH", "CampbellRiver": "DCR",
         "CaribooChilcotin": "DCC", "Chilliwack": "DCK", "CoastMountains": "DKM", "FortNelson": "DFN", "HaidaGwaii": "DQC",
         "Mackenzie": "DMK", "Nadina": "DND", "OkanaganShuswap": "DOS", "Peace": "DPC", "Quesnel": "DQU", "RockyMountain": "DRM",

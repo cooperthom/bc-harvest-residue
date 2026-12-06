@@ -46,14 +46,15 @@ the rank-1 polygon layer and stops if the volume fields are missing.
 
 ## 5. Harvest Billing System records
 
-Reports are requested through the public HBS form (Mark Monthly Scaling History, report HBS3R441); each request is
+To reproduce, step 5.2 alone is enough: every report used is listed by request number and served publicly.
+To make new requests, reports are requested through the public HBS form (Mark Monthly Scaling History, report HBS3R441); each request is
 e-mailed to the requester and served at `https://a100.gov.bc.ca/pub/hbs/ReportDelivery/<request>.pdf`. Requests are
 paced (45 s apart, 2 min between districts).
 
 | Step | Command | Output | Status |
 |---|---|---|---|
 | 5.1 | `scripts/hbs_rollout.sh <e-mail> "<code:District> ..."` with `ROLLOUT_KIND` = (unset) waste + normal 2022–23, `hog`, `span` (2019–21, 2024 normal + grind), `flows` | `out/hbs/pdf/<request>.pdf`, `rollout*_requests.csv` | ported |
-| 5.2 | `python analysis/hbs_parse.py <out.csv> <pdf> ...` | `out/hbs/hbs_<district>.csv`, `hbs_hog.csv` | ported; file naming to be scripted (STATUS) |
+| 5.2 | `python analysis/hbs_build.py` (downloads every report listed in `literature/hbs_requests.csv` from the public delivery URL, then parses) | `out/hbs/hbs_<District>.csv`, `hbs_hog.csv`, `hbs_span.csv` | verified (tables identical to the published ones; waste 9.8%) |
 | 5.3 | `python analysis/hbs_waste_ratios.py <name>=<csv> ...`; `python analysis/hbs_province.py` | `out/hbs/waste_ratios.csv`, `province_waste.csv` | ported |
 | 5.4 | `python analysis/hbs_hog_match.py` (VRI 2015/2018/2022 in `data/vri`; `scripts/extract_vri175.sh` for each) | `out/hbs/hog_marks.csv` | ported |
 | 5.5 | `python analysis/hbs_hog_check.py`; `python analysis/hbs_hog_perm3.py` | `out/hbs/hog_check.csv`, `hog_perm3.csv` | ported |

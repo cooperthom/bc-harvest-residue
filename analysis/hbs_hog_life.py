@@ -1,7 +1,7 @@
 """Bush grind vs modelled recoverable residue over each mark's billed life, 2019-2024 (timing check).
 
 Usage: .venv/bin/python hbs_hog_life.py
-Inputs : out/hbs/pdf/<request>.pdf for the requests in out/hbs/rollout_span_requests.csv (hbs_rollout.sh with
+Inputs : out/hbs/hbs_span.csv (hbs_build.py; requests in literature/hbs_requests.csv, group "span", from hbs_rollout.sh with
          ROLLOUT_KIND=span: normal billing and Hogged Tree Material by mark, 2019-2021 and 2024), the 2022-23 reports
          already parsed (hbs_<district>.csv normal, hbs_hog.csv grind), out/hbs/hog_marks.csv and hog_check.csv.
 Outputs: out/hbs/hbs_span.csv (parsed), hog_life.csv, hog_life_summary.txt
@@ -29,15 +29,13 @@ SUF = "_all" if os.environ.get("ALL_YEARS") == "1" else ""  # _all: every mark w
 
 def parse_span() -> Path:
     out = H / "hbs_span.csv"
-    reqs = [l.split(",")[0] for l in open(H / "rollout_span_requests.csv") if l.strip()]
-    pdfs = [str(H / "pdf" / f"{r}.pdf") for r in reqs if (H / "pdf" / f"{r}.pdf").exists()]
-    subprocess.run([sys.executable, str(HERE / "hbs_parse.py"), str(out), *pdfs], check=True, capture_output=True)
-    return out
+    return out  # built by hbs_build.py
 
 
 def main() -> None:
-    kind = {l.split(",")[0]: l.strip().split(",")[4] for l in open(H / "rollout_span_requests.csv") if l.strip()}
-    years = {l.split(",")[0]: l.strip().split(",")[3] for l in open(H / "rollout_span_requests.csv") if l.strip()}
+    man = {r["request"]: r for r in csv.DictReader(open(HERE / "literature/hbs_requests.csv"))}
+    kind = {k: v["billing"] for k, v in man.items()}
+    years = {k: v["year"] for k, v in man.items()}
     norm = defaultdict(lambda: defaultdict(float)); hog = defaultdict(lambda: defaultdict(float))
     for r in csv.DictReader(open(parse_span())):
         if r["unit_type"] != "MARK":

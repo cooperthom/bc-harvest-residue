@@ -17,15 +17,14 @@ Assembled 2026-12-06 from the working analysis. Not yet public.
 
 1. **End-to-end run** on a clean machine from `docs/PIPELINE.md`, comparing with `docs/EXPECTED_RESULTS.md`.
    Steps marked "ported" have not been run in this repository.
-2. **HBS chain:** script the parse step (which PDFs go to which `hbs_<district>.csv`, `hbs_hog.csv`) from the
-   `rollout*_requests.csv` files; currently done by hand. Decide whether to archive the downloaded report PDFs
-   (public data, but the service can change).
+2. **HBS chain:** done. `literature/hbs_requests.csv` lists all 345 reports by request number; `hbs_build.py`
+   downloads and parses them. Still to decide: archive the PDFs (public, but the delivery service can change).
 3. **Comparison with national maps** (`normalized_compare.py`): port from the 2023 GeoPackage overlay to the
    overlay tables, and script the Barrette et al. (2018) map download.
 4. **FPInterface comparison:** confirm `collect_validation.py` with `scripts/vri_overlay.sh` per TSA; list the
    report URLs in `analysis/literature/tsa_crosswalk.csv`.
-5. **Pinned environment:** record exact package and GDAL versions (`requirements.txt` has minimum versions only);
-   optionally a container file.
+5. **Pinned environment:** done (`requirements.txt`, `environment.yml`, `Dockerfile`); the Dockerfile is not yet
+   built and tested.
 6. **Archive:** decide on a Zenodo (or similar) deposit of the derived tables used for the figures, with a DOI to
    cite in the paper; the repository itself holds no data.
 7. **Licence and citation:** choose the code licence (MIT drafted) and fill in `CITATION.cff` (authors, ORCID,

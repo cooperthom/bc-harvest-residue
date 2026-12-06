@@ -17,7 +17,7 @@ source has been updated since November 2026 (consolidated cutblocks, HBS, FIRMS)
 | Inventory-lag fit | dead share = 0.018 + 0.456 × beetle-hit share | `vri_lag_correct.py` |
 | Beetle-hit share of cut area | 59% (2010–2013) → 3.5% (2023) | `disturb_compare.py` |
 | FPInterface per ha, 7 TSAs | −9% to +15% (median −1%) | `collect_validation.py` |
-| Bush grind / modelled recoverable, 390 marks, 2019–2024 | 85% pooled | `hbs_hog_life.py` (ALL_YEARS=1) |
+| Bush grind / modelled recoverable, 2019–2024 | 85% pooled, 394 marks (390 in the published analysis) | `hbs_hog_life.py` (ALL_YEARS=1) |
 | Billed waste / billed harvest, 2022–2023 | 9.8% | `hbs_province.py` |
 | Grind by class (clean, beetle, fire) | 87%, 84%, 86% | `hbs_salvage_class.py` |
 | θ (share of dead volume leaving no residue) | −1.11 (90% −2.37 to −0.21) | `hbs_dead_residue.py` |
@@ -29,3 +29,8 @@ parameters rebuilt from the paper (`tools/parse_ung2008_table4.py`) and use each
 1–3% against the values used for the published figures; the 2023 totals are unchanged at the precision above (gross
 7.56 Mt, recoverable 2.88 Mt; 2016 gross 14.06 Mt against 14.07 published). Branch check, coast foliage: 0.97 here
 against 1.01 published.
+
+Billing tables: in the published analysis the Cascades 2022–2023 reports were stored under a different file name and
+were skipped when 2022–2023 normal billing was gathered for the grind comparison, so four Cascades marks had no
+billed volume. Here all districts are built the same way (`hbs_build.py`): 394 marks instead of 390, pooled ratio
+unchanged at 85% (median 92% against 91%). Billed waste is unchanged (7.65 / 78.14 Mm³ = 9.8%).

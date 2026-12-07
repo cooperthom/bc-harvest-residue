@@ -33,7 +33,8 @@ Stand values are the share-weighted means over the species mix.
   1.15 × DBH × DIB/DOB (0.9), inside bark; stump bark added once. Top: whole-stem minus merchantable minus stump.
 - Small (non-merchantable) trees: (b_nm − b_m) × calibration factor.
 - Saplings, bark on residue parts, branches. Foliage is computed but excluded from residue.
-- Gross residue = tops and stumps + small trees + saplings + bark on residue parts + branches.
+- Gross woody residue = tops and stumps + small trees + saplings + bark on residue parts + branches; foliage and
+  merchantable waste are reported separately.
 - Modelled recoverable = (gross − stumps) × 0.575 (in-block to roadside) × 0.725 (roadside recovery). The two
   factors are mid-points of FPInterface ranges (0.56–0.59; 0.60 in 2023 runs to 0.85 in 2012–2021 runs).
 

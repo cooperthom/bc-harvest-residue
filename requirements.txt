@@ -3,5 +3,6 @@ numpy==2.5.5
 matplotlib==3.11.2
 pytest==9.2.0
 pypdf==7.1.1        # tools/parse_ung2008_table4.py only
+pymupdf==2.1        # analysis/hbs_parse.py (billing report PDFs)
 # GDAL (command-line tools and Python bindings) is not pip-installable reliably; see environment.yml.
 # Spatial steps were run with GDAL 3.13.3 (conda-forge); local checks with GDAL 3.6.2.

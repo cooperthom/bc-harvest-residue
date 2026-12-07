@@ -9,4 +9,7 @@ dependencies:
   - matplotlib=3.11.2
   - pytest=9.2.0
   - pypdf=7.1.1
+  - pip
+  - pip:
+      - pymupdf==2.1
   - curl

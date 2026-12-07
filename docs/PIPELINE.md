@@ -56,7 +56,7 @@ paced (45 s apart, 2 min between districts).
 | 5.1 | `scripts/hbs_rollout.sh <e-mail> "<code:District> ..."` with `ROLLOUT_KIND` = (unset) waste + normal 2022–23, `hog`, `span` (2019–21, 2024 normal + grind), `flows` | `out/hbs/pdf/<request>.pdf`, `rollout*_requests.csv` | ported |
 | 5.2 | `python analysis/hbs_build.py` (downloads every report listed in `literature/hbs_requests.csv` from the public delivery URL, then parses) | `out/hbs/hbs_<District>.csv`, `hbs_hog.csv`, `hbs_span.csv` | verified (tables identical to the published ones; waste 9.8%) |
 | 5.3 | `python analysis/hbs_waste_ratios.py <name>=<csv> ...`; `python analysis/hbs_province.py` | `out/hbs/waste_ratios.csv`, `province_waste.csv` | ported |
-| 5.4 | `python analysis/hbs_hog_match.py` (VRI 2015/2018/2022 in `data/vri`; `scripts/extract_vri175.sh` for each) | `out/hbs/hog_marks.csv` | ported |
+| 5.4 | `scripts/fetch_vri.sh 2015 2018 2022`; `scripts/extract_vri175.sh <year>` for each; `python analysis/hbs_hog_match.py` | `out/hbs/hog_marks.csv` | ported |
 | 5.5 | `python analysis/hbs_hog_check.py`; `python analysis/hbs_hog_perm3.py` | `out/hbs/hog_check.csv`, `hog_perm3.csv` | ported |
 | 5.6 | `ALL_YEARS=1 python analysis/hbs_hog_match.py`; `ALL_YEARS=1 python analysis/hbs_hog_life.py` | `out/hbs/hog_marks_all.csv`, `hog_life_all.csv` | ported |
 | 5.7 | `scripts/mark_block_points.sh out/hbs/ften_hog.gpkg out/hbs/mark_blocks_hog.csv.gz`; `scripts/disturb_points.sh IN=...` | `out/spatial/disturb_points/*_disturb.csv.gz` | ported |

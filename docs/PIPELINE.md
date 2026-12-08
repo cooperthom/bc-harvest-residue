@@ -73,7 +73,7 @@ paced (45 s apart, 2 min between districts).
 
 | Step | Command | Output | Status |
 |---|---|---|---|
-| 7.1 | `scripts/vri_overlay.sh <TSA> 2023 data/vri/VEG_COMP_LYR_R1_POLY_2022.gdb.zip analysis/out/<tsa>`; `python analysis/collect_validation.py` | `out/validation_summary.csv` | verified |
+| 7.1 | `scripts/vri_overlay.sh <TSA> 2023 data/vri/VEG_COMP_LYR_R1_POLY_2022.gdb.zip analysis/out/<tsa>`; `python analysis/collect_validation.py` | `out/validation_summary.csv` | not yet run in this repository |
 | 7.2 | `python analysis/normalized_compare.py <Barrette GeoPackage>` | `out/normalized/normalized_table.csv` | not ported: reads a 2023 GeoPackage overlay (STATUS) |
 
 ## 8. Figures

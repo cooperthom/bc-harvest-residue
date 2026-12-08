@@ -2,7 +2,7 @@
 
 Usage: .venv/bin/python hbs_province.py
 Inputs : out/hbs/hbs_<District>.csv (hbs_parse.py; Cascades/NorthIsland/PrinceGeorge use the earlier file names),
-         out/hbs/waste_ratios.csv (hbs_waste_ratios.py), out/hbs/nr_districts.json (WFS ADM_NR_DISTRICTS_SPG),
+         out/hbs/waste_ratios.csv (hbs_waste_ratios.py), out/hbs/nr_districts.json (WFS ADM_NR_DISTRICTS_SPG, fetched if missing; map only),
          out/bc_2023/land_simple.gpkg (base map)
 Outputs: out/hbs/province_waste.csv, province_summary.txt, province_waste_map.png
 
@@ -91,6 +91,13 @@ def rings(src, layer, extra=()):
     return res
 
 
+# Map (not used in the paper): district boundaries from the WFS; skipped without a land outline.
+if not (H / "nr_districts.json").exists():
+    subprocess.run(["curl", "-fsSL", "-m", "600", "-o", str(H / "nr_districts.json"),
+                    "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=json"
+                    "&srsName=EPSG:3005&typeName=pub:WHSE_ADMIN_BOUNDARIES.ADM_NR_DISTRICTS_SPG"], check=True)
+if not (HERE / "out/bc_2023/land_simple.gpkg").exists():
+    print("province map skipped: out/bc_2023/land_simple.gpkg (land outline) not present"); sys.exit(0)
 dist = rings(H / "nr_districts.json", "")
 land = rings(HERE / "out/bc_2023/land_simple.gpkg", "land")
 by = {r["code"]: r for r in rows}

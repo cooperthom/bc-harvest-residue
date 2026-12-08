@@ -1,11 +1,11 @@
 """Normalized cross-study comparison of BC harvest residue by ecozone (per ha harvested).
 
-Usage: .venv/bin/python normalized_compare.py <barrette_bc.gpkg>
-Inputs : out/bc_2023/work*.gpkg (2023 pieces), Barrette GeoPackage (see barrette_compare.py)
+Usage: python normalized_compare.py [barrette_bc.gpkg]   (default ../data/barrette2018/bc.gpkg, scripts/fetch_barrette.sh)
+Inputs : 2023 overlay tables (out/spatial/overlay/2023, via series_analysis.rows), Barrette GeoPackage
 Outputs: out/normalized/normalized_table.csv, normalized_table.md, normalized_compare.png
 
 Rule: recompute OUR estimate in each study's definition (sum only matching components), undo published
-net-downs, and compare per ha harvested within ecozones. Our ecozone comes from BEC zone (as in bc_heatmap.py).
+net-downs, and compare per ha harvested within ecozones. Our ecozone comes from BEC zone (as in series.py).
 
 Published values used (gross = netted x 2; 1 kg/m2 = 10 t/ha):
   Dymond et al. (2010) FEM, Table 4, clearcut residue (tops, branches, foliage; no stumps), 2005-2020 projection.
@@ -23,11 +23,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from vol175 import live as live175  # noqa: E402
 from tsa_residue import coef, sp, f  # noqa: E402
 
-BGPKG = Path(sys.argv[1])
-D = Path(os.environ.get("HEAT_DIR", HERE / "out/bc_2023"))
+BGPKG = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "data/barrette2018/bc.gpkg"
 OUT = HERE / "out/normalized"
 OUT.mkdir(parents=True, exist_ok=True)
 BEC_EZ = {"CWH": 13, "CDF": 13, "MH": 13, "SWB": 12, "BWBS": 9}
@@ -38,38 +36,21 @@ MANSUY = {13: 3.1, 14: 1.9, 12: 1.4, 9: 0.9, 4: 0.7}
 COMPS = ("tops_stumps", "sapling", "bark_residue", "branches", "foliage", "merch_stumps")
 WASTE = 0.0375  # measured merchantable waste, odt per m3 harvested (HBS 2022-23); stands in for stem left on site
 
-# 1. pieces with ecozone and all components
+# 1. 2023 harvested pieces (yearly overlay tables, scripts/residue_year.sh YEAR=2023) with ecozone and all components.
+#    The tables locate each piece by its 10 km cell; the piece is placed at the cell centre for the map join.
+from series_analysis import rows as piece_rows  # noqa: E402
+
 pts = OUT / "pieces_components.csv"
 with open(pts, "w", newline="") as fo:
     w = csv.writer(fo)
     w.writerow(["x", "y", "ez", "ha", "m3", *COMPS])
-    for wk in sorted(D.glob("work*.gpkg")):
-        info = subprocess.run(["ogrinfo", "-so", str(wk), "pieces"], capture_output=True, text=True).stdout
-        g = next(l.split("= ")[1].strip() for l in info.splitlines() if l.startswith("Geometry Column"))
-        tmp = OUT / (wk.stem + ".tmp.csv")
-        subprocess.run(["ogr2ogr", "-f", "CSV", str(tmp), str(wk), "-dialect", "SQLite", "-sql",
-                        f"SELECT ST_X(ST_PointOnSurface({g})) x, ST_Y(ST_PointOnSurface({g})) y, ST_Area({g})/1e4 ha, "
-                        "FEATURE_ID vri_fid, BCLCS_LEVEL_2, BEC_ZONE_CODE, LIVE_STAND_VOLUME_125 live, "
-                        + ", ".join(f"SPECIES_CD_{i} s{i}, SPECIES_PCT_{i} p{i}" for i in range(1, 7)) +
-                        " FROM pieces"], check=True, capture_output=True)
-        for r in csv.DictReader(open(tmp)):
-            ha, v = f(r["ha"]), live175(r["vri_fid"], r["BEC_ZONE_CODE"], f(r["live"]), 2022)
-            if r["BCLCS_LEVEL_2"] != "T" or v < 20 or not r["x"]:
-                continue
-            mix = {}
-            for i in range(1, 7):
-                k = sp(r[f"s{i}"])
-                if k:
-                    mix[k] = mix.get(k, 0) + f(r[f"p{i}"]) / 100
-            ez = BEC_EZ.get(r["BEC_ZONE_CODE"], 14)
-            if r["BEC_ZONE_CODE"] == "BWBS" and f(r["x"]) > 1_000_000 and f(r["y"]) > 1_450_000:
-                ez = 4
-            c = coef(ez, mix, v) or coef(14, mix, v)
-            if not c:
-                continue
-            m3 = v * ha
-            w.writerow([r["x"], r["y"], ez, round(ha, 4), round(m3, 1), *(round(c[k] * m3, 3) for k in COMPS)])
-        tmp.unlink()
+    for r, bec, v, ha, mix, ez in piece_rows(2023):
+        c = coef(ez, mix, v) or coef(14, mix, v)
+        if not c:
+            continue
+        m3 = v * ha
+        w.writerow([int(r["cx"]) * 10000 + 5000, int(r["cy"]) * 10000 + 5000, ez, round(ha, 4), round(m3, 1),
+                    *(round(c[k] * m3, 3) for k in COMPS)])
 
 # 2. Barrette per-ha value at the cell holding each piece
 work = OUT / "join.gpkg"

@@ -19,8 +19,9 @@ Assembled 2026-12-06 from the working analysis. Not yet public.
    the FPInterface and national-map comparisons (items 3–4), so Figure 2 is not reproduced.
 2. **HBS chain:** done. `literature/hbs_requests.csv` lists all 345 reports by request number; `hbs_build.py`
    downloads and parses them. Still to decide: archive the PDFs (public, but the delivery service can change).
-3. **Comparison with national maps** (`normalized_compare.py`): port from the 2023 GeoPackage overlay to the
-   overlay tables, and script the Barrette et al. (2018) map download.
+3. **Comparison with national maps:** done. `normalized_compare.py` reads the 2023 overlay tables (pieces at their
+   10 km cell centre for the map join); `scripts/fetch_barrette.sh` downloads the maps. Reproduces BC 42.8 vs 49.0
+   odt/ha (published 48.9).
 4. **FPInterface comparison:** confirm `collect_validation.py` with `scripts/vri_overlay.sh` per TSA; list the
    report URLs in `analysis/literature/tsa_crosswalk.csv`.
 5. **Pinned environment:** done (`requirements.txt`, `environment.yml`, `Dockerfile`); the Dockerfile is not yet

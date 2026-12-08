@@ -1,6 +1,6 @@
 """Annual residue series, 2010-2023, from the yearly overlay tables (scripts/residue_year.sh).
 
-Usage: python series.py [overlay_dir]   (default out/spatial/overlay)
+Usage: python series.py   (overlay tables in out/spatial/overlay, or set OVERLAY_DIR)
 Inputs : <overlay_dir>/**/pieces_<YEAR>.partNN.csv.gz (one row per VRI polygon x 10 km cell, area summed; public
          data only), harvest_history_bc.csv (actual harvest, Environmental Reporting BC).
 Outputs: out/series/series.csv, series_summary.txt
@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import gzip
 import math
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -22,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from tsa_residue import coef, sp, f  # noqa: E402
 
-RES = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out/spatial/overlay"
+RES = Path(os.environ.get("OVERLAY_DIR", HERE / "out/spatial/overlay"))
 OUT = HERE / "out/series"; OUT.mkdir(parents=True, exist_ok=True)
 BEC_EZ = {"CWH": 13, "CDF": 13, "MH": 13, "SWB": 12, "BWBS": 9}
 COAST = {"CWH", "CDF", "MH"}

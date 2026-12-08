@@ -1,6 +1,6 @@
 """Eight-year series: (1) what drove the change in residue, (2) uncertainty band for every year.
 
-Usage: python series_analysis.py [overlay_dir]   (default out/spatial/overlay)
+Usage: python series_analysis.py   (overlay tables as for series.py; OVERLAY_DIR to override)
 Inputs : yearly overlay parts (see series.py), harvest_history_bc.csv, the PSP calibration (via uncertainty.py).
 Outputs: out/series/decomposition.csv, decomposition_summary.txt, year_uncertainty.csv, year_uncertainty_summary.txt,
          year_totals.json (cached component totals per year).

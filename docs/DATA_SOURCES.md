@@ -15,8 +15,8 @@ All inputs are public. Record the access date when you download; several sources
 | Historical fire perimeters (`WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_FIRE_POLYS_SP`) | BC Wildfire Service | WFS | OGL – BC | Accessed Nov 2026 | Wildfire history; excluding wildfire detections |
 | VIIRS 375 m active fire (S-NPP), annual country files for Canada | NASA FIRMS | https://firms.modaps.eosdis.nasa.gov/data/country/ | NASA open data | 2012–2025 files, accessed Nov 2026 | Slash-pile burning detections |
 | Timber harvest and allowable annual cut, B.C. | Environmental Reporting BC | https://catalogue.data.gov.bc.ca/ (bctimberharvest.xlsx), saved as `analysis/harvest_history_bc.csv` | OGL – BC | Release 2025-11-21 (to 2023) | Scaling to actual harvest; AAC comparison |
-| FPInterface TSA biomass availability reports | FPInnovations for the B.C. Ministry of Forests | B.C. government website (one PDF per TSA; see `analysis/literature/tsa_crosswalk.csv`) | Publisher's terms | 2017–2023 reports | Comparison per hectare |
-| Logging residue maps (Barrette et al. 2018) | Natural Resources Canada | NRCan open data | OGL – Canada | — | Comparison by ecozone |
+| FPInterface TSA biomass availability reports | FPInnovations for the B.C. Ministry of Forests | One PDF per TSA; URLs in `analysis/literature/tsa_crosswalk.csv` (column `url`) | Publisher's terms | 2017–2023 reports | Comparison per hectare |
+| Logging residue forecast maps (Barrette et al. 2018), layer PrevisionResidusForestierCanada | Natural Resources Canada | https://ftp.maps.canada.ca/pub/nrcan_rncan/Forestry-industry_Industrie-forestiere/forecasting-logging-residues_prevision-residus-forestiers/forecasting_logging_residues_canada.gdb.zip | OGL – Canada | 2018 release | Comparison by ecozone (`scripts/fetch_barrette.sh`) |
 
 ## Parameter tables transcribed from publications
 

@@ -1,6 +1,6 @@
 """Provincial table and map of HBS billed waste, 2022-2023, by natural resource district.
 
-Usage: .venv/bin/python hbs_province.py
+Usage: python hbs_province.py
 Inputs : out/hbs/hbs_<District>.csv (hbs_parse.py; Cascades/NorthIsland/PrinceGeorge use the earlier file names),
          out/hbs/waste_ratios.csv (hbs_waste_ratios.py), out/hbs/nr_districts.json (WFS ADM_NR_DISTRICTS_SPG, fetched if missing; map only),
          out/bc_2023/land_simple.gpkg (base map)

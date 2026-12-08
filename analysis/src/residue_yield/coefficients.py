@@ -1,7 +1,7 @@
 """Residue coefficients in odt per m3 of merchantable volume harvested, by component.
 
 Residue components left at harvest (whole-tree biomass minus what goes to the mill):
-  tops_stumps   stumps and tops of merchantable-size trees (MERCH_TOPS_STUMPS x b_m; added 2026-11-26) plus
+  tops_stumps   stumps and tops of merchantable-size trees (shares of b_m from psp_calibration.csv) plus
                 non-merchantable stemwood (stems of non-merchantable-size trees, b_nm - b_m)
   sapling       sapling stemwood
   bark_residue  bark on merch tops, small trees and saplings (stump bark goes with stumps; log bark leaves with logs)
@@ -23,11 +23,11 @@ from .boudewyn import biomass
 
 PARAMS_PATH = Path(__file__).resolve().parents[2] / "params.csv"
 # Merchantable-size trees' stump and top, and the non-merchantable-tree term, calibrated on FAIB PSPs (psp_calibration.py,
-# 6,681 plots, all BEC zones; table psp_calibration.csv by region (coast = ecozone 13) x net volume class):
+# 6,320 plots with tag limit <= 4 cm of 6,681 compared, all BEC zones; table psp_calibration.csv by region (coast = ecozone 13) x net volume class):
 #   stump_share, top_share  shares of merchantable-tree whole-stem wood volume (stump = 30 cm cylinder at 1.15 x DBH x 0.9,
 #                           inside bark; stump bark is added below)
 #   bn_obs_over_mod         measured / Boudewyn stem wood of non-merchantable-size trees (DBH >= plot tag limit <= 4 cm)
-# Stump and top shares are always applied. The b_n correction is the DEFAULT (decision 2026-11-26, "lower" case);
+# Stump and top shares are always applied. The b_n correction is the default;
 # NONMERCH_CAL=0 keeps Boudewyn's b_n (report-faithful upper bound, sensitivity). Stumps (wood + bark) stay in the
 # ground: in gross, not in recoverable.
 import os as _os
@@ -53,7 +53,7 @@ def _cal(ecozone: int, vol: float) -> tuple[float, float, float]:
     """(stump_share, top_share, bn_factor) for a region and net volume (m3/ha).
 
     Factors are interpolated linearly in volume between the volume classes' median plot volumes (vol_mid) and held
-    constant beyond the first and last class, so there are no steps at class edges (decision 2026-11-27).
+    constant beyond the first and last class, so there are no steps at class edges.
     """
     region = "coast" if ecozone == 13 else "interior"
     rs = sorted((r for r in _CAL if r["region"] == region), key=lambda r: float(r["vol_mid"]))

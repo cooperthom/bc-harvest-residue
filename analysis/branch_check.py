@@ -1,6 +1,6 @@
 """Province-wide check of Boudewyn branch and foliage biomass against tree-level equations on FAIB permanent sample plots.
 
-Usage: .venv/bin/python branch_check.py
+Usage: python branch_check.py
 Inputs (out/faib_psp/, not committed): faib_tree_detail.csv, faib_header.csv, faib_sample_byvisit.csv (FAIB PSPs, public FTP);
   literature/ung2008_table4.csv (Ung et al. 2008 DBH + height equations, tree_equations.py).
 Outputs: out/faib_psp/branch_check_plots.csv, branch_check_summary.txt

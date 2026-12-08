@@ -1,6 +1,6 @@
 """Do beetle- and fire-salvage marks leave residue like other marks? Billing check by disturbance class.
 
-Usage: .venv/bin/python hbs_salvage_class.py [disturb_csv]
+Usage: python hbs_salvage_class.py [disturb_csv]
 Inputs : mark_blocks_disturb.csv.gz (scripts/disturb_points.sh: per FTEN block point, years of moderate+ mountain
          pine beetle attack and last fire year in the 12 years before harvest start), out/hbs/hog_life.csv (grind vs
          modelled recoverable, 2019-24), out/hbs/hbs_<district>.csv (2022-23 waste and normal billing by mark).

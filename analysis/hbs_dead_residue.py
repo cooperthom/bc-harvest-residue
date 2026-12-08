@@ -1,6 +1,6 @@
 """Does salvaged dead wood leave residue? Fit grind against each mark's inventory dead share.
 
-Usage: .venv/bin/python hbs_dead_residue.py
+Usage: python hbs_dead_residue.py
 Inputs : out/hbs/hog_marks_all.csv (model recoverable per m3 of live volume, inventory live and dead m3 on the mark's
          blocks; ALL_YEARS=1 hbs_hog_match.py), out/hbs/hog_life_all.csv (grind and billed volume 2019-24),
          out/hbs/salvage_class_all.csv (beetle/fire class).

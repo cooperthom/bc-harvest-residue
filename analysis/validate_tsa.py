@@ -1,8 +1,8 @@
-"""Compare our stand-by-stand residue with the FPInterface report for one TSA.
+"""Compare this study's stand-by-stand residue with the FPInterface report for one TSA.
 
-Usage: .venv/bin/python validate_tsa.py <pieces_csv> <ecozone|auto> "<TSA name in crosswalk>"
+Usage: python validate_tsa.py <pieces_csv> <ecozone|auto> "<TSA name in crosswalk>"
 Gross = non-merchantable biomass excl. foliage (tops/stumps, saplings, bark on residue, branches).
-Recovered = our gross x FPInterface's own recovered/gross fraction for that run, so the
+Recovered = this study's gross x FPInterface's own recovered/gross fraction for that run, so the
 comparison isolates the biomass estimate. Prints one CSV-style summary line too.
 """
 from __future__ import annotations

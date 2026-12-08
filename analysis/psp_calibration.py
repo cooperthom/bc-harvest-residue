@@ -1,6 +1,6 @@
 """Province-wide check of the Boudewyn stem terms against FAIB permanent sample plots (PSPs), by BEC zone and volume class.
 
-Usage: .venv/bin/python psp_calibration.py
+Usage: python psp_calibration.py
 Inputs (out/faib_psp/, not committed; FAIB public FTP ground_plot_compilations/psp/):
   faib_tree_detail.csv (all PSP trees), faib_header.csv (BEC, location), faib_sample_byvisit.csv (DBH_LIMIT_TAG),
   literature/ung2008_table4.csv (Ung et al. 2008 Table 4 tree-level equations; see tree_equations.py)

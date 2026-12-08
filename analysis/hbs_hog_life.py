@@ -1,6 +1,6 @@
 """Bush grind vs modelled recoverable residue over each mark's billed life, 2019-2024 (timing check).
 
-Usage: .venv/bin/python hbs_hog_life.py
+Usage: python hbs_hog_life.py
 Inputs : out/hbs/hbs_span.csv (hbs_build.py; requests in literature/hbs_requests.csv, group "span", from hbs_rollout.sh with
          ROLLOUT_KIND=span: normal billing and Hogged Tree Material by mark, 2019-2021 and 2024), the 2022-23 reports
          already parsed (hbs_<district>.csv normal, hbs_hog.csv grind), out/hbs/hog_marks.csv and hog_check.csv.

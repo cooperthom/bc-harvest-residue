@@ -1,6 +1,6 @@
 """Bush grind (HBS Hogged Tree Material) vs modelled residue on the same timber marks' blocks.
 
-Usage: .venv/bin/python hbs_hog_match.py
+Usage: python hbs_hog_match.py
 Inputs : out/hbs/hbs_hog.csv (hbs_parse.py on the HF reports), literature/hbs_requests.csv,
          VRI 2015/2018/2022 rank-1 zips in data/vri (path via VRI_DIR env)
 Outputs: out/hbs/ften_hog.gpkg (cached), out/hbs/hog_marks.csv, hog_summary.txt, hog_vs_model.png

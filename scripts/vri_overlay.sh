@@ -4,7 +4,7 @@
 # on the VRI vintage Y-1 (rank-1 layer), so attributes describe the stand before harvest.
 #
 # Usage: vri_overlay.sh <tsa_name_prefix> <harvest_year> <vri_zip> <workdir>
-#   e.g. vri_overlay.sh Merritt 2023 data/vri/VEG_COMP_LYR_R1_POLY_2022.gdb.zip out/merritt
+#   e.g. vri_overlay.sh Kamloops 2023 data/vri/VEG_COMP_LYR_R1_POLY_2022.gdb.zip analysis/out/kamloops
 # Inputs are public BC open data (WFS + pub.data.gov.bc.ca); nothing here is committed.
 set -euo pipefail
 tsa=$1; year=$2; vri=$3; wd=$4

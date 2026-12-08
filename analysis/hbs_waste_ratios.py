@@ -1,6 +1,6 @@
 """Waste as a share of scaled harvest, by district and for block-matched timber marks.
 
-Usage: .venv/bin/python hbs_waste_ratios.py <name>=<hbs_parse csv> [<name>=<csv> ...]
+Usage: python hbs_waste_ratios.py <name>=<hbs_parse csv> [<name>=<csv> ...]
        e.g. Cascades=out/hbs/hbs_Cascades.csv NorthIsland=out/hbs/hbs_NorthIsland.csv
 Writes out/hbs/ften_<name>.gpkg (FTEN cut blocks for the marks; cached) and out/hbs/waste_ratios.csv.
 

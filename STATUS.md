@@ -24,12 +24,12 @@ Assembled 2026-12-06 from the working analysis. Not yet public.
    odt/ha (published 48.9).
 4. **FPInterface comparison:** confirm `collect_validation.py` with `scripts/vri_overlay.sh` per TSA; list the
    report URLs in `analysis/literature/tsa_crosswalk.csv`.
-5. **Pinned environment:** done (`requirements.txt`, `environment.yml`, `Dockerfile`); the Dockerfile is not yet
-   built and tested.
+5. **Pinned environment:** done (`requirements.txt`, `environment.yml`); the conda environment is tested (all runs).
+   The `Dockerfile` is not yet built (no container runtime on the machines used); build it once before release.
 6. **Archive:** decide on a Zenodo (or similar) deposit of the derived tables used for the figures, with a DOI to
    cite in the paper; the repository itself holds no data.
-7. **Licence and citation:** choose the code licence (MIT drafted) and fill in `CITATION.cff` (authors, ORCID,
-   version, date).
-8. **Remove from scripts** anything not used by the paper (`params.csv` is read only by the single-TSA report in
-   `tsa_residue.py`).
-9. **Review:** read every script once more for comments that refer to the working environment.
+7. **Licence and citation:** done (MIT; `CITATION.cff` without ORCID; add ORCID and `date-released` at release).
+8. **Unused parts:** `params.csv` is read only by the single-TSA report in `tsa_residue.py` (kept as a tool; not used
+   for any published number).
+9. **Review:** done (dated decision notes rewritten as method statements; no machine paths, names of
+   collaborators or tool references remain).

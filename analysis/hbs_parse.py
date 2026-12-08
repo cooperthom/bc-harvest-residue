@@ -1,6 +1,6 @@
 """Parse emailed HBS "Mark Monthly Scaling History" PDFs (report HBS3R441) into tidy CSV.
 
-Usage: .venv/bin/python hbs_parse.py <out.csv> <report.pdf> [<report.pdf> ...]
+Usage: python hbs_parse.py <out.csv> <report.pdf> [<report.pdf> ...]
 Output columns: request, billing_type, scale_from, scale_to, group_district, unit_type, unit, month, m3
 
 How the reports are obtained (public, no login): open

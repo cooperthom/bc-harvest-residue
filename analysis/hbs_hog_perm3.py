@@ -1,6 +1,6 @@
 """Bush grind vs model per cubic metre: uses every matched timber mark, not only those whose mapped area is complete.
 
-Usage: .venv/bin/python hbs_hog_perm3.py   (after hbs_hog_match.py and hbs_hog_check.py)
+Usage: python hbs_hog_perm3.py   (after hbs_hog_match.py and hbs_hog_check.py)
 Inputs : out/hbs/hog_marks.csv (model per m3 of standing live volume on each mark's mapped stands),
          out/hbs/hog_check.csv (P480 cruise volume, area check), out/hbs/hbs_<district>.csv (normal billing by mark, 2022-23)
 Outputs: out/hbs/hog_perm3.csv, hog_perm3_summary.txt

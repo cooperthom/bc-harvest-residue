@@ -5,12 +5,12 @@ NET merchantable volume (17.5 cm DBH coast, 12.5 cm interior), which is what VRI
 
 Parameter set (env BOUDEWYN_VERSION): "current" (default) = NFI "current version" tables, data/boudewyn2007/.
 "published" = the report's own tables, NFI "old version (as published)", data/boudewyn2007_v2/ (reproduce the
-report's worked example). Decision 2026-11-26: on 494 Prince George PSPs vs tree-level biomass (Ung et al. 2008),
+report's worked example). On 494 Prince George TSA PSPs compared with tree-level biomass (Ung et al. 2008), the
 published + net volume fixes merchantable stem wood (0.84 -> 0.93) but raises branches (1.18 -> 1.24) and foliage
 (1.12 -> 1.26), and raises residue 40-60% for Fd, Hw, Cw outside the plot test (implied merch densities up to
-0.6-0.67 odt/m3 for Hw and At). Branches and non-merchantable stems ARE the residue, so "current" stays the default;
-"published" is a sensitivity case.
-Changes 2026-11-26 (audit): proportions use lvol = ln(vol + 5); non-merchantable and sapling factors floored at 1.0.
+0.6-0.67 odt/m3 for Hw and At). Branches and non-merchantable stems are the residue, so "current" is the default and
+"published" a sensitivity case.
+Proportions use lvol = ln(vol + 5); non-merchantable and sapling factors are floored at 1.0.
 Output: oven-dry biomass (t/ha) by component.
 
 Model chain (NFI "current version" parameter tables, appendix 2):

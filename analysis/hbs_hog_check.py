@@ -1,6 +1,6 @@
 """Bush grind vs model, restricted to timber marks whose mapped block area matches the official net area.
 
-Usage: .venv/bin/python hbs_hog_check.py
+Usage: python hbs_hog_check.py
 Inputs : out/hbs/hog_marks.csv (hbs_hog_match.py); Timber Mark Information pages (P480, cached in out/hbs/p480/)
 Outputs: out/hbs/hog_check.csv, hog_check_summary.txt, hog_vs_model.png (replaces the first figure)
 

@@ -4,8 +4,8 @@ Usage: python normalized_compare.py [barrette_bc.gpkg]   (default ../data/barret
 Inputs : 2023 overlay tables (out/spatial/overlay/2023, via series_analysis.rows), Barrette GeoPackage
 Outputs: out/normalized/normalized_table.csv, normalized_table.md, normalized_compare.png
 
-Rule: recompute OUR estimate in each study's definition (sum only matching components), undo published
-net-downs, and compare per ha harvested within ecozones. Our ecozone comes from BEC zone (as in series.py).
+Rule: recompute this study's estimate in each study's definition (sum only matching components), undo published
+net-downs, and compare per ha harvested within ecozones. This study's ecozone comes from BEC zone (as in series.py).
 
 Published values used (gross = netted x 2; 1 kg/m2 = 10 t/ha):
   Dymond et al. (2010) FEM, Table 4, clearcut residue (tops, branches, foliage; no stumps), 2005-2020 projection.
@@ -142,7 +142,7 @@ a2.set_xticks(list(x)); a2.set_xticklabels(labs, fontsize=8.5)
 a2.set_title("Dymond's definition: above-ground slash, no stumps", fontsize=10.5)
 a2.legend(fontsize=7.5, frameon=False)
 a2.spines[["top", "right"]].set_visible(False)
-fig.text(0.01, -0.02, "Published net-downs undone (×2). Our ecozone assigned from BEC zone. Barrette values read at the 10 km cells containing our 2023 harvest. "
+fig.text(0.01, -0.02, "Published net-downs undone (×2). Ecozone of this study's stands assigned from BEC zone. Barrette values read at the 10 km cells containing our 2023 harvest. "
          "Dymond: 2005–2020 projection; Mansuy: 2002–2011 MODIS; Barrette: 1985–2015 cut rate.", fontsize=7.5, color="#444")
 fig.tight_layout()
 fig.savefig(OUT / "normalized_compare.png", bbox_inches="tight")

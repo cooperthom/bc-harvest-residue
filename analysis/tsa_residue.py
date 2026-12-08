@@ -1,6 +1,6 @@
 """Residue coefficients for one TSA from cutblock x VRI pieces (stand-by-stand).
 
-Usage: .venv/bin/python tsa_residue.py out/merritt/pieces_2023.csv [ecozone=14]
+Usage: python tsa_residue.py out/<tsa>/pieces_2023.csv [ecozone=14]
 Each treed piece uses its own pre-harvest live m3/ha and species mix; residue is summed
 and divided by summed volume. Also reports the 'average stand' shortcut for contrast.
 """
@@ -13,7 +13,7 @@ from residue_yield.coefficients import coefficients, load_params, recoverable_of
 MAP = {"PL": ("PINU", "CON"), "PY": ("PINU", "PON"), "F": ("PSEU", "MEN"), "S": ("PICE", "ENG"),
        "B": ("ABIE", "LAS"), "AT": ("POPU", "TRE"), "L": ("LARI", "OCC"), "H": ("TSUG", "HET"),
        "C": ("THUJ", "PLI"), "AC": ("POPU", "TRI"), "E": ("BETU", "PAP"), "PW": ("PINU", "MON"),
-       # spruce by code (2026-11-26): white, black, Sitka explicit; hybrid (SX) and Engelmann stay Engelmann
+       # spruce by code: white, black, Sitka explicit; hybrid (SX) and Engelmann stay Engelmann
        "SW": ("PICE", "GLA"), "SB": ("PICE", "MAR"), "SS": ("PICE", "SIT"), "SE": ("PICE", "ENG")}
 COMP = ("tops_stumps", "sapling", "bark_residue", "branches", "foliage", "merch_tops", "merch_stumps")
 

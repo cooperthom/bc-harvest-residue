@@ -1,6 +1,6 @@
 """Correct 2010-2011 for inventory lag in recording beetle kill, using the beetle map.
 
-Usage: .venv/bin/python vri_lag_correct.py
+Usage: python vri_lag_correct.py
 Inputs : overlay pieces and disturbance tables (see series.py, disturb_compare.py), harvest_history_bc.csv.
 Outputs: out/series/vri_lag_correct.csv, vri_lag_correct_summary.txt
 

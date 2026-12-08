@@ -1,6 +1,6 @@
 """How whole-tree biomass of the 2023 harvest splits into parts, and which parts each metric, model or study counts.
 
-Usage: .venv/bin/python biomass_partition.py
+Usage: python biomass_partition.py
 Inputs : out/bc_2023/work*.gpkg (2023 cutblock x VRI 2022 pieces), the adopted residue library (src/residue_yield),
          measured merchantable waste 0.03-0.045 odt/m3 (HBS 2022-23; mid 0.0375).
 Outputs: out/partition/biomass_partition.csv (odt per m3 harvested, 2023 volume-weighted), biomass_partition.png

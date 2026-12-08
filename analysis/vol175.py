@@ -2,7 +2,7 @@
 
 B.C. coast volume models (and Boudewyn et al. 2007's B.C. coastal fits) use 17.5 cm utilisation; the overlays carry only
 LIVE_STAND_VOLUME_125. out/vri175/vri175_<vintage>.csv (FEATURE_ID, LIVE_STAND_VOLUME_125, LIVE_STAND_VOLUME_175,
-DEAD_STAND_VOLUME_175) is extracted from the VRI rank-1 layer for CWH, CDF and MH polygons. Added 2026-11-26.
+DEAD_STAND_VOLUME_175) is extracted from the VRI rank-1 layer for CWH, CDF and MH polygons (scripts/extract_vri175.sh).
 Set COAST_175=0 to switch off (sensitivity).
 """
 from __future__ import annotations

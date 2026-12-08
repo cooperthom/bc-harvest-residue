@@ -272,6 +272,11 @@ def fig08():
 
 
 if __name__ == "__main__":
-    fig01(); fig02(); fig03(); fig04(); fig05(); fig06()
-    A, Bn = fig07(); after, ctl = fig08()
-    print("fig07 classes", A); print("fig07 dead bins", Bn)
+    failed = []
+    for fn in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08):
+        try:
+            fn()
+        except FileNotFoundError as e:   # a figure whose inputs have not been built yet
+            failed.append(fn.__name__); print(f"{fn.__name__}: skipped, missing input {e.filename}")
+    if failed:
+        raise SystemExit(f"figures not made: {', '.join(failed)}")

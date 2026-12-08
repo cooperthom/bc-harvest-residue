@@ -15,8 +15,8 @@ Assembled 2026-12-06 from the working analysis. Not yet public.
 
 ## To do
 
-1. **End-to-end run** on a clean machine from `docs/PIPELINE.md`, comparing with `docs/EXPECTED_RESULTS.md`.
-   Steps marked "ported" have not been run in this repository.
+1. **End-to-end run:** done (2026-12-08) for stages 1–9; results in `docs/EXPECTED_RESULTS.md`. Not yet run:
+   the FPInterface and national-map comparisons (items 3–4), so Figure 2 is not reproduced.
 2. **HBS chain:** done. `literature/hbs_requests.csv` lists all 345 reports by request number; `hbs_build.py`
    downloads and parses them. Still to decide: archive the PDFs (public, but the delivery service can change).
 3. **Comparison with national maps** (`normalized_compare.py`): port from the 2023 GeoPackage overlay to the

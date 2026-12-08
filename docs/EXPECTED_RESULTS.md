@@ -34,3 +34,26 @@ Billing tables: in the published analysis the Cascades 2022–2023 reports were 
 were skipped when 2022–2023 normal billing was gathered for the grind comparison, so four Cascades marks had no
 billed volume. Here all districts are built the same way (`hbs_build.py`): 394 marks instead of 390, pooled ratio
 unchanged at 85% (median 92% against 91%). Billed waste is unchanged (7.65 / 78.14 Mm³ = 9.8%).
+
+## Reproduction from a clean clone (2026-12-08)
+
+Run on a 72-core Linux server from commit d9f19c0 with `environment.yml` (GDAL 3.13.3), stages 1–9 of
+`docs/PIPELINE.md` (FPInterface and national-map comparisons not included). Reproduced values:
+
+| Quantity | Reproduced | Published |
+|---|---|---|
+| 2023 gross / recoverable | 7.56 / 2.88 Mt | 7.56 / 2.88 Mt |
+| 2023 recoverable, 90% interval | 2.14–3.75 Mt | 2.14–3.76 Mt |
+| Sobol total: branches, recovery, inventory, stem | 0.40, 0.36, 0.21, 0.04 | 0.40, 0.36, 0.21, 0.04 |
+| Uncalibrated small-tree case | 3.43 Mt | 3.43 Mt |
+| Recoverable 2010–2023 | equal within 0.01 Mt every year | |
+| Elasticity (2010–11 corrected) | 1.08 (SE 0.02); 0.58 | 1.08; 0.58 |
+| Grind, all marks 2019–2024 | 85% (394 marks) | 85% (390) |
+| θ | −1.14 (90% −2.33 to −0.21) | −1.11 (−2.37 to −0.21) |
+| Grind by class clean / beetle / fire | 87% / 84% / 85% | 87% / 84% / 86% |
+| Waste by class clean / beetle / fire | 8.3% / 11.5% / 8.4% | 8.2% / 11.5% / 7.7% |
+| Small-tree model/observed, all plots | 1.77 | 1.75 |
+| Figures | 1, 3–8 made | — |
+
+Run times: overlays 2010–2024 about 8.5 h (one year at a time, 32 threads); billing match with VRI downloads
+about 4.5 h; pile burns about 3 h; other stages under 1 h each.

@@ -38,7 +38,7 @@ unchanged at 85% (median 92% against 91%). Billed waste is unchanged (7.65 / 78.
 ## Reproduction from a clean clone (2026-12-08)
 
 Run on a 72-core Linux server from commit d9f19c0 with `environment.yml` (GDAL 3.13.3), stages 1–9 of
-`docs/PIPELINE.md` (FPInterface and national-map comparisons not included). Reproduced values:
+`docs/PIPELINE.md`, then the FPInterface and national-map comparisons (step 7). Reproduced values:
 
 | Quantity | Reproduced | Published |
 |---|---|---|
@@ -53,7 +53,9 @@ Run on a 72-core Linux server from commit d9f19c0 with `environment.yml` (GDAL 3
 | Grind by class clean / beetle / fire | 87% / 84% / 85% | 87% / 84% / 86% |
 | Waste by class clean / beetle / fire | 8.3% / 11.5% / 8.4% | 8.2% / 11.5% / 7.7% |
 | Small-tree model/observed, all plots | 1.77 | 1.75 |
-| Figures | 1, 3–8 made | — |
+| FPInterface per ha, 7 TSAs | −9% to +14% (coastal TSAs 0.3–0.5 odt/ha lower) | −9% to +15% |
+| Branches + foliage, BC area-weighted | 42.8 vs Barrette 49.0, Mansuy 39.4 odt/ha | 42.8 vs 48.9, 39.4 |
+| Figures | all eight made | — |
 
 Run times: overlays 2010–2024 about 8.5 h (one year at a time, 32 threads); billing match with VRI downloads
 about 4.5 h; pile burns about 3 h; other stages under 1 h each.

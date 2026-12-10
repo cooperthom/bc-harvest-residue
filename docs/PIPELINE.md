@@ -5,7 +5,7 @@ Run from the repository root. Python scripts are in `analysis/` and write to `an
 `data/cache/` (other spatial inputs).
 
 Status column: **verified** = run in this repository and output compared with the published values;
-**ported** = code moved and path-checked, not yet run end-to-end here (see `STATUS.md`).
+**not yet run** = documented but not part of the end-to-end reproduction run.
 
 ## 1. Model parameters and calibration
 

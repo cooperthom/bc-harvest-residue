@@ -96,3 +96,8 @@ VIIRS 375 m (S-NPP) active-fire records, type 0, September–April, outside that
 every block with a cell in the 3 × 3 window around it; window September of the harvest year to April three years
 later; one detection counts. Control: same blocks over the three seasons before harvest. Coordinates are converted
 to BC Albers (EPSG:3005) with the closed-form Albers equal-area equations.
+
+## Files not used for published numbers
+
+`analysis/params.csv` is read only by the single-area report in `analysis/tsa_residue.py`; no result in the paper
+depends on it.

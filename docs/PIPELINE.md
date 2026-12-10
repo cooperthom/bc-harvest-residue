@@ -78,4 +78,4 @@ paced (45 s apart, 2 min between districts).
 
 ## 8. Figures
 
-`python analysis/figures/make_paper_figures.py` → `analysis/out/figures/fig01…fig08 .png/.pdf`. Status: ported.
+`python analysis/figures/make_paper_figures.py` → `analysis/out/figures/fig01…fig08 .png/.pdf`. Status: verified for Figures 1 and 3–8; Figure 2 needs step 7.
